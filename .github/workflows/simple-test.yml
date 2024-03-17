@@ -1,16 +1,17 @@
 name: Verification Test
 
 
-on: workflow_dispatch:
-  inputs:
-    xray_execution_issue_key:
-    description: 'Xray execution key'
-    required: false
-    default: 'no_execution_key'
-    xray_execution_issue_id:
-    description: 'Xray execution id'
-    required: false
-    default: 'no_execution_id'
+on: 
+  workflow_dispatch:
+    inputs:
+      xray_execution_issue_key:
+        description: 'Xray execution key'
+        required: false
+        default: 'no_execution_key'
+      xray_execution_issue_id:
+        description: 'Xray execution id'
+        required: false
+        default: 'no_execution_id'
 
 
 jobs:
