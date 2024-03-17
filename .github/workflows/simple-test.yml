@@ -1,8 +1,7 @@
 name: Verification Test
 
 
-on:
-  workflow_dispatch:
+on: workflow_dispatch:
   inputs:
     xray_execution_issue_key:
     description: 'Xray execution key'
