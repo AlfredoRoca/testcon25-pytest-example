@@ -17,18 +17,18 @@ on:
 jobs:
   build:
     runs-on: self-hosted
-    permissions:
-      contents: read
-      id-token: write
-  env:
-    PYTHON_VERSION: '3.10'
-    XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
-    XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
-    TEST_EXEC_KEY: ${{ github.event.inputs.xray_execution_issue_key }}
-    XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python ${{ env.PYTHON_VERSION }}
+permissions:
+    contents: read
+    id-token: write
+env:
+  PYTHON_VERSION: '3.10'
+  XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
+  XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
+  TEST_EXEC_KEY: ${{ github.event.inputs.xray_execution_issue_key }}
+  XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
+  steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python ${{ env.PYTHON_VERSION }}
       uses: actions/setup-python@v4
       with:
         python-version: ${{ env.PYTHON_VERSION }}
@@ -44,6 +44,6 @@ jobs:
 
 
     #  make verification-test TEST_EXEC_KEY="$TEST_EXEC_KEY" JIRA_KEY_FILTERS="$JIRA_KEY_FILTERS"
-      - name: Test with pytest
-        run: |
-          pytest -s
+    - name: Test with pytest
+      run: |
+        pytest -s
