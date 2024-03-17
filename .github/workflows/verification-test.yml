@@ -1,0 +1,46 @@
+name: Verification Test
+
+
+on:
+  workflow_dispatch:
+  inputs:
+    xray_execution_issue_key:
+    description: 'Xray execution key'
+    required: false
+    default: 'no_execution_key'
+    xray_execution_issue_id:
+    description: 'Xray execution id'
+    required: false
+    default: 'no_execution_id'
+
+
+jobs:
+  build:
+    runs-on: self-hosted
+    permissions:
+      contents: read
+      id-token: write
+  env:
+    PYTHON_VERSION: '3.10'
+    XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
+    XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
+    TEST_EXEC_KEY: ${{ github.event.inputs.xray_execution_issue_key }}
+    XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
+  steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python ${{ env.PYTHON_VERSION }}
+    uses: actions/setup-python@v4
+    with:
+      python-version: ${{ env.PYTHON_VERSION }}
+    - name: Install dependencies
+    run: |
+      make dev
+    - name: Run verification tests
+    run: |
+      JIRA_KEY_FILTERS=$(venv/bin/python xray/xray_tools.py get-jira-keys \
+      --test_exec_key "${{ github.event.inputs.xray_execution_issue_id }}" \
+      --client_id "$XRAY_CLIENT_ID" \
+      --client_secret "$XRAY_CLIENT_SECRET")
+
+
+      make verification-test TEST_EXEC_KEY="$TEST_EXEC_KEY" JIRA_KEY_FILTERS="$JIRA_KEY_FILTERS"
