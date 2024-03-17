@@ -14,9 +14,7 @@ on:
         default: 'no_execution_id'
 
 
-jobs:
-  build:
-    runs-on: self-hosted
+
 permissions:
     contents: read
     id-token: write
@@ -26,12 +24,16 @@ env:
   XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
   TEST_EXEC_KEY: ${{ github.event.inputs.xray_execution_issue_key }}
   XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
-  steps:
+
+jobs:
+  build:
+    runs-on: ububtu-latest
+    steps:
     - uses: actions/checkout@v3
     - name: Set up Python ${{ env.PYTHON_VERSION }}
       uses: actions/setup-python@v4
       with:
-        python-version: "3.10"
+        python-version: ${{ env.PYTHON_VERSION }}
       #- name: Install dependencies
     #run: |
     #  make dev
