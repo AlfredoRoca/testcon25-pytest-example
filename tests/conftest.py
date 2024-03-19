@@ -1,5 +1,3 @@
-# A simple conftest file for pytest
-# By Nick from CoffeeBeforeArch
 import pytest
 
 
