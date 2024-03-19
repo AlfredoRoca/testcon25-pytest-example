@@ -15,4 +15,5 @@ def pytest_runtest_makereport(item, call):
     evidences = getattr(report, "evidences", [])
     test_code = inspect.getsource(item.function)
     evidences.append(text(data=test_code, filename=f"test_code_{item.name}.py"))
+    evidences.append(text(data=f"{report}", filename=f"report_{item.name}.txt"))
     report.evidences = evidences
