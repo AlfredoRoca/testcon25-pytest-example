@@ -14,6 +14,9 @@ permissions:
 
 env:
   PYTHON_VERSION: '3.10'
+  XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
+  XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
+  XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
 
 jobs:
   build:
@@ -37,7 +40,4 @@ jobs:
           flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Test with pytest
         run: |
-          export XRAY_CLIENT_ID=${{ secrets.JIRA_CLIENT_ID }}
-          export XRAY_CLIENT_SECRET=${{ secrets.JIRA_CLIENT_SECRET }}
-          export XRAY_API_BASE_URL=https://xray.cloud.getxray.app
           pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth tests
