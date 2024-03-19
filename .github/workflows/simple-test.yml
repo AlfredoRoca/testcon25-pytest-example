@@ -18,9 +18,6 @@ permissions:
 
 env:
   PYTHON_VERSION: '3.11'
-  XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
-  XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
-  XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
 
 jobs:
   build:
@@ -43,6 +40,10 @@ jobs:
           # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
           flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Test with pytest
+        env:
+          XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
+          XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
+          XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
         run: |
           echo "XRAY_CLIENT_ID: ${{ env.XRAY_CLIENT_ID }}"
           pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth tests
