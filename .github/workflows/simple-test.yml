@@ -13,7 +13,7 @@ permissions:
 #    id-token: write
 
 env:
-  PYTHON_VERSION: '3.10'
+  PYTHON_VERSION: '3.11'
   XRAY_CLIENT_ID: ${{ secrets.JIRA_CLIENT_ID }}
   XRAY_CLIENT_SECRET: ${{ secrets.JIRA_CLIENT_SECRET }}
   XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
