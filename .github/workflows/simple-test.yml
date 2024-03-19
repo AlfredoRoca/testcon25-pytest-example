@@ -7,6 +7,11 @@ on:
         description: 'Xray execution key'
         required: true
         type: string
+    secrets:
+      XRAY_CLIENT_ID:
+        required: true
+      XRAY_CLIENT_SECRET:
+        required: true
 
 permissions:
     contents: read
