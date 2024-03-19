@@ -1,4 +1,4 @@
-name: Simple Test
+name: RadBee-Sandbox Test
 
 on: 
   workflow_dispatch:
