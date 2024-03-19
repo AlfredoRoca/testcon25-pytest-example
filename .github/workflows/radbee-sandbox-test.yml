@@ -1,0 +1,35 @@
+name: Simple Test
+
+on: 
+  workflow_dispatch:
+    inputs:
+      xray_execution_issue_key:
+        description: 'Xray execution key'
+        required: true
+        type: string
+
+permissions:
+    contents: read
+
+env:
+  PYTHON_VERSION: '3.11'
+  XRAY_CLIENT_ID: ${{ secrets.XRAY_CLIENT_ID_RADBEE_SANDBOX }}
+  XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET_RADBEE_SANDBOX }}
+  XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
+
+jobs:
+  build:
+      runs-on: macos-latest
+      steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-jira-xray
+      - name: Test with pytest
+        run: |
+          pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth tests
