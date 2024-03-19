@@ -5,12 +5,8 @@ on:
     inputs:
       xray_execution_issue_key:
         description: 'Xray execution key'
-        required: false
-        default: 'no_execution_key'
-      xray_execution_issue_id:
-        description: 'Xray execution id'
-        required: false
-        default: 'no_execution_id'
+        required: true
+        type: string
 
 permissions:
     contents: read
@@ -35,8 +31,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install flake8 pytest
-          pip install pytest-jira-xray
+          pip install flake8 pytest pytest-jira-xray
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       - name: Lint with flake8
         run: |
@@ -46,4 +41,4 @@ jobs:
           flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Test with pytest
         run: |
-          pytest -s
+          pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ env.TEST_EXEC_KEY }}" --client-secret-auth tests
