@@ -39,6 +39,4 @@ jobs:
           flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
       - name: Test with pytest
         run: |
-          echo "XRAY_CLIENT_ID: ${{ env.XRAY_CLIENT_ID }}"
-          export XRAY_API_VERIFY_SSL=False
-          pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth tests
+          pytest -s --log-cli-level DEBUG --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth tests
