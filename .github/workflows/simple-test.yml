@@ -7,6 +7,10 @@ on:
         description: 'Xray execution key'
         required: true
         type: string
+      xray_execution_issue_id:
+        description: 'Xray execution id'
+        required: true
+        type: string
 
 permissions:
     contents: read
@@ -16,6 +20,7 @@ env:
   XRAY_CLIENT_ID: ${{ secrets.XRAY_CLIENT_ID }}
   XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET }}
   XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
+  TEST_EXECUTION_ID: ${{ inputs.xray_execution_issue_id }}
 
 jobs:
   build:
@@ -29,7 +34,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pytest-jira-xray
+          pip install pytest pytest-jira-xray requests
       - name: Test with pytest
         run: |
-          pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth tests
+          JIRA_KEY_FILTERS=$(python tests/get_jira_keys.py)
+          pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth --test-cases "$JIRA_KEY_FILTERS" tests
