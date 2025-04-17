@@ -58,6 +58,6 @@ jobs:
           - name: Deploy Stage
             uses: fjogeleit/http-request-action@v1
             with:
-              url: '"${{ env.SNAPSHOTS_WEB_REQUEST_URL }}"'
+              url: '${{ env.SNAPSHOTS_WEB_REQUEST_URL }}'
               method: 'POST'
               customHeaders: '{"jira-snapshots-api-key": "${{ env.SNAPSHOTS_APIKEY }}"}'
