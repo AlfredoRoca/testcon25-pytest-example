@@ -33,7 +33,7 @@ env:
   SNAPSHOTS_APIKEY: ${{ inputs.snapshots_apikey }}
 
 jobs:
-  build:
+  runtests:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v3
@@ -52,12 +52,12 @@ jobs:
           python tests/take_snapshot.py
 
   triggersnapshot:
-    needs: [build]
+    needs: [runtests]
     runs-on: ubuntu-latest
     steps:
           - name: Deploy Stage
             uses: fjogeleit/http-request-action@v1
             with:
-              url: 'https://snapshots.radbeeapps.com/take-snapshot?macroId=8a0007a1-a892-4826-8065-14ea016d72fd&pageId=569212932'
+              url: '"${{ env.SNAPSHOTS_WEB_REQUEST_URL }}"'
               method: 'POST'
               customHeaders: '{"jira-snapshots-api-key": "${{ env.SNAPSHOTS_APIKEY }}"}'
