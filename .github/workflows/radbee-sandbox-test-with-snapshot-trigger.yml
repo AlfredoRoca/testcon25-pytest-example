@@ -49,7 +49,7 @@ jobs:
         run: |
           JIRA_KEY_FILTERS=$(python tests/get_jira_keys.py)
           pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth --test-cases "$JIRA_KEY_FILTERS" tests
-          python tests/take_snapshot.py
+          #python tests/take_snapshot.py
 
   triggersnapshot:
     needs: [runtests]
