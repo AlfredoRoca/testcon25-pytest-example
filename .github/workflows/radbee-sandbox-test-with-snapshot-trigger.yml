@@ -1,0 +1,62 @@
+name: RadBee-Sandbox Test With Snapshot Trigger
+
+on:
+  workflow_dispatch:
+    inputs:
+      xray_execution_issue_key:
+        description: 'Xray execution key'
+        required: true
+        type: string
+      xray_execution_issue_id:
+        description: 'Xray execution id'
+        required: true
+        type: string
+      snapshots_web_request_url:
+        description: 'Snapshots web request url'
+        required: true
+        type: string
+      snapshots_apikey:
+        description: 'Snapshots api key'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.11'
+  XRAY_CLIENT_ID: ${{ secrets.XRAY_CLIENT_ID_RADBEE_SANDBOX }}
+  XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET_RADBEE_SANDBOX }}
+  XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
+  TEST_EXECUTION_ID: ${{ inputs.xray_execution_issue_id }}
+  SNAPSHOTS_WEB_REQUEST_URL: ${{ inputs.snapshots_web_request_url }}
+  SNAPSHOTS_APIKEY: ${{ inputs.snapshots_apikey }}
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-jira-xray requests
+      - name: Test with pytest
+        run: |
+          JIRA_KEY_FILTERS=$(python tests/get_jira_keys.py)
+          pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth --test-cases "$JIRA_KEY_FILTERS" tests
+          python tests/take_snapshot.py
+
+  deployment:
+    runs-on: ubuntu-latest
+    steps:
+          - name: Deploy Stage
+            uses: fjogeleit/http-request-action@v1
+            with:
+              url: 'https://snapshots.radbeeapps.com/take-snapshot?macroId=8a0007a1-a892-4826-8065-14ea016d72fd&pageId=569212932'
+              method: 'POST'
+              customHeaders: '{"jira-snapshots-api-key": "67xx"}'
