@@ -59,4 +59,4 @@ jobs:
             with:
               url: 'https://snapshots.radbeeapps.com/take-snapshot?macroId=8a0007a1-a892-4826-8065-14ea016d72fd&pageId=569212932'
               method: 'POST'
-              customHeaders: '{"jira-snapshots-api-key": ${{env.SNAPSHOTS_APIKEY}}}'
+              customHeaders: '{"jira-snapshots-api-key": "${{ env.SNAPSHOTS_APIKEY }}"}'
