@@ -51,7 +51,8 @@ jobs:
           pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth --test-cases "$JIRA_KEY_FILTERS" tests
           python tests/take_snapshot.py
 
-  deployment:
+  triggersnapshot:
+    needs: [build]
     runs-on: ubuntu-latest
     steps:
           - name: Deploy Stage
