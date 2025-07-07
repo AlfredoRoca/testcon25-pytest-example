@@ -44,6 +44,7 @@ jobs:
           #python tests/take_snapshot.py
 
 # Triggers this Snapshote https://radbee-sandbox.atlassian.net/wiki/spaces/AHDJ2/pages/569212932/Galactika+functional+specification+to+tests+Coverage+Compact  triggersnapshot:
+  triggersnapshot: 
     needs: [runtests]
     runs-on: ubuntu-latest
     steps:
