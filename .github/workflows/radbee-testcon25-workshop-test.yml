@@ -1,4 +1,4 @@
-name: RadBee-TESTCON25-WORKSHOP Test
+name: RadBee-Testcon25-Workshop
 
 on: 
   workflow_dispatch:
