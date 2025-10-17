@@ -29,8 +29,7 @@ env:
   XRAY_CLIENT_SECRET: ${{ secrets.XRAY_CLIENT_SECRET_RADBEE_TESTCON }}
   XRAY_API_BASE_URL: 'https://xray.cloud.getxray.app'
   TEST_EXECUTION_ID: ${{ inputs.xray_execution_issue_id }}
-  SNAPSHOTS_WEB_REQUEST_URL: ${{ secrets.snapshots_web_request_url }}
-  SNAPSHOTS_APIKEY: ${{ inputs.snapshots_apikey }}
+
 
 jobs:
   build:
@@ -49,4 +48,3 @@ jobs:
         run: |
           JIRA_KEY_FILTERS=$(python tests/get_jira_keys.py)
           pytest -s --log-cli-level INFO --jira-xray --cloud --execution "${{ inputs.xray_execution_issue_key }}" --client-secret-auth --test-cases "$JIRA_KEY_FILTERS" tests
-          #python tests/take_snapshot.py
